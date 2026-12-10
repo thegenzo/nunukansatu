@@ -294,6 +294,7 @@
             const dataLink = item.link ? `data-link="${item.link}"` : '';
             const dataServicePage = `data-service-page="${servicePage}"`;
             const dataTitle = `data-title="${item.title}"`;
+            const dataTarget = item.target === '_blank' ? 'data-target="_blank"' : '';
             const dataKeywords = item.keywords ? `data-keywords="${item.keywords.join(',')}"` : '';
             
             if (isBerita) {
@@ -305,7 +306,7 @@
                 `;
             } else {
                 return `
-                    <div class="search-item" data-id="${item.id}" ${dataLink} ${dataServicePage} ${dataTitle} ${dataKeywords} style="cursor: pointer;">
+                    <div class="search-item" data-id="${item.id}" ${dataLink} ${dataServicePage} ${dataTitle} ${dataTarget} ${dataKeywords} style="cursor: pointer;">
                         <p class="item-title">${item.title}</p>
                         <p class="item-category">${item.category}</p>
                     </div>
@@ -670,6 +671,7 @@
         const link = this.getAttribute('data-link');
         const servicePage = this.getAttribute('data-service-page');
         const title = this.getAttribute('data-title');
+        const target = this.getAttribute('data-target');
 
         if (!link || !servicePage) return;
 
@@ -681,17 +683,15 @@
         
         let servicePageUrl = '';
         
-        if (isExternalLink) {
-            // External link - open directly in new tab
-            console.log(`🌐 External link detected - opening in new tab`);
+        if (target === '_blank' || isExternalLink) {
+            // Open during the click event so browsers retain the user activation.
+            window.open(link, '_blank', 'noopener,noreferrer');
+            console.log(`✅ Opened in new tab: ${link}`);
             
-            // Close search modal first
+            // Close the search modal after opening the new tab.
             searchModal.classList.remove('show');
             setTimeout(() => {
                 searchModal.style.display = 'none';
-                // Open in new tab
-                window.open(link, '_blank');
-                console.log(`✅ Opened: ${link}`);
             }, 300);
             return;
         }
