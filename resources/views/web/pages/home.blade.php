@@ -417,7 +417,7 @@
                         </div>
                         <div class="card-content-section">
                             <div class="service-btn-group">
-                                <a href="{{ route('web.public-services', ['name' => 'GIS KAB. NUNUKAN', 'url' => 'https://gis.nunukankab.go.id/']) }}" 
+                                <a href="https://menara.nunukankab.go.id" target="_blank"
                                     class="service-btn" 
                                     title="GIS KAB. NUNUKAN">
                                     <span class="btn-icon">
